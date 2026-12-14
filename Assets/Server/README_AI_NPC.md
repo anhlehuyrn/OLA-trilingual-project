@@ -5,24 +5,24 @@ This first phase uses a backend proxy so the OpenAI API key is not stored in the
 ## Project structure
 
 ```text
-Test0624
+TEEP_New
 +-- Assets
-|   +-- AIChat
-|       +-- AiNpcQuestionController.cs
-+-- Server
-    +-- openai-proxy.mjs
-    +-- package.json
-    +-- README_AI_NPC.md
+    +-- AIChat
+    |   +-- AiNpcQuestionController.cs
+    +-- Server
+        +-- openai-proxy.mjs
+        +-- package.json
+        +-- README_AI_NPC.md
 ```
 
 ## 1. Test the local proxy first
 
-Open PowerShell in the Unity project folder:
+Open PowerShell in the Unity project root folder:
 
 ```powershell
-cd C:\Users\User\Desktop\TEEP\2025_Extend\Test0624
+cd Assets\Server
 $env:OPENAI_API_KEY="YOUR_OPENAI_API_KEY"
-node .\Server\openai-proxy.mjs
+node .\openai-proxy.mjs
 ```
 
 The server listens on:
@@ -46,7 +46,7 @@ http://127.0.0.1:8787/health
 5. Set the service options:
 
 ```text
-Root Directory: Server
+Root Directory: Assets/Server
 Runtime: Node
 Build Command: npm install
 Start Command: npm start

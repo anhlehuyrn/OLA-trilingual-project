@@ -49,12 +49,12 @@ TEEP_New/
 │   ├── Scenes/                        # HomePage, MainPage, ScanPage
 │   ├── Resources/                     # localization.json, TextData.csv, voice-over, fonts
 │   ├── Server/                        # Node.js OpenAI proxy + its own README
-│   ├── Audio/  Pictures/  Video/      # Media assets
+│   ├── Audio/  Picture/  Pictures/  Video/ # Media assets
 │   ├── fungus-master/                 # Fungus dialogue framework (third-party)
 │   ├── *.cs                           # Localization, passport, stamp, nav managers
-│   └── Knowledge.json                 # In-app multilingual knowledge strings
-├── app/                               # Design references & UI assets (DESIGN.md, mockups)
-├── paper/                             # ICTDMD2026 paper and figures
+│   └── localization.json, Knowledge.json # In-app multilingual UI & knowledge strings
+├── app/UI/                            # Design references & UI mockups (DESIGN.md)
+├── OLA_English_Anonymous_Final_Submission.pdf # Research paper submission
 ├── website/                           # Streamlit dashboard (app.py)
 ├── gallery_data.json                  # Dashboard data store
 ├── Packages/manifest.json             # Unity package dependencies
@@ -106,17 +106,16 @@ In the scene, set `AiNpcQuestionController.Server Base Url` to the local URL for
 
 ```powershell
 pip install -r requirements.txt
-cd website
-streamlit run app.py
+streamlit run website/app.py
 ```
 
-The dashboard provides a gallery, AR-scan analytics (Plotly charts), and a guestbook, with the same four-language translation set. Data is persisted to `gallery_data.json`.
+Run from the repository root so the dashboard reads and writes the root `gallery_data.json`. The dashboard provides a gallery, AR-scan analytics (Plotly charts), and a guestbook, with the same four-language translation set.
 
 ---
 
 ## Configuration Notes
 
-- **Localization** — Key/value pairs live in `Assets/Resources/localization.json`; in-app knowledge strings are in `Assets/Knowledge.json`. Language selection is stored in `PlayerPrefs` under `AppLanguage` (`0` EN, `1` ZH-TW, `2` ML, `3` VI).
+- **Localization** — Key/value pairs live in `Assets/localization.json` (wired in `HomePage.unity`, with `Assets/Resources/localization.json` as the `Resources.Load` fallback); in-app knowledge strings are in `Assets/Knowledge.json`. Language selection is stored in `PlayerPrefs` under `AppLanguage` (`0` EN, `1` ZH-TW, `2` ML, `3` VI).
 - **Reference images** — Scanned targets are registered in `Assets/ReferenceImageLibrary.asset`; target names there must match the names used by the spawners and controllers.
 - **Voice-over** — Clips are resolved from `Assets/Resources/VoiceOver/` using a language prefix (`en`, `cn`, `kl`, `vn`) + base file name.
 - **Security** — Never place `OPENAI_API_KEY` in C# scripts, `PlayerPrefs`, `Resources`, `StreamingAssets`, or any shipped APK. The key belongs only on the backend.
