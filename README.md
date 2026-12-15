@@ -2,7 +2,8 @@
 
 Unity AR application for learning about cultural heritage from Vietnam, Taiwan, and Kerala (India). Point the camera at a printed painting or card to track the image, spawn a 3D cultural avatar with interactive floating items, and ask voice questions to an AI guide.
 
-The repository includes the Unity Android (ARCore) app, a Node.js proxy for OpenAI API calls, and a small Streamlit dashboard for gallery viewing and scan logs.
+The repository includes the Unity Android (ARCore) app, a Node.js proxy for OpenAI API calls, and a small Streamlit dashboard for gallery viewing and scan logs.  
+Download link: https://share.weiyun.com/GrjTQ1Ti  
 
 ## Features
 
